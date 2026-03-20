@@ -17,8 +17,8 @@ def add_book(name, author, year, library):
             print("Отменена изменений!")
             return
         else:
-            print("Информация о книге обновлена!")
             library[name] = {"author": author, "year": year}
+            print("Информация о книге обновлена!")
             return
 
     library[name] = {"author": author, "year": year}
@@ -29,8 +29,10 @@ def add_book(name, author, year, library):
 
 def can_update_info(name):
     while True:
-        answer = input(f"Книга \"{name}\" уже имеется в библиотеке! "
-                 "Желаете обновить информацию о ней? (yes/no): ").lower()
+        answer = input(
+            f"Книга \"{name}\" уже имеется в библиотеке!\n"
+            "Желаете обновить информацию о ней? (yes/no): "
+        ).lower()
         if answer == YES:
             return True
         elif answer == NO:
